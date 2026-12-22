@@ -140,6 +140,7 @@ body.door-open .home-section,body.door-open .final{display:none!important}
 
 .role{font-size:.68em;line-height:1.15}
 .vp-game-over{position:absolute;inset:0;display:none;place-items:center;background:rgba(23,20,43,.72);z-index:5;padding:14px}.vp-game-over.show{display:grid}.vp-game-over-card{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px;text-align:center;max-width:460px}.vp-game-over-card p{margin:0 0 14px;font-weight:700;color:var(--ink)}.vp-game-over-card .actions{justify-content:center;margin:0}.vp-game-over-card button,.vp-game-over-card a{font:inherit;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none}.vp-game-over-card button{background:var(--yellow);color:var(--ink)}.vp-game-over-card a{background:var(--violet);color:#fff}
+
 </style>
 </head>
 <body>
@@ -148,12 +149,13 @@ body.door-open .home-section,body.door-open .final{display:none!important}
 <button class="burger" id="burger" aria-label="Open menu">Menu</button>
 <nav class="links" id="links">
 <a href="#home" data-nav="home">Home</a>
-<div class="dropdown"><a href="#paid-advertising">Services ▾</a><div class="dropmenu">
-<a href="#paid-advertising">Paid Advertising<small>Meta Ads · Google Ads</small></a>
-<a href="#landing-product-pages">Landing & Product Pages<small>Portfolio · Landing · Shopify PDP</small></a>
-<a href="#cro-creative">CRO & Creative<small>Audits · Copy · Creative testing</small></a>
-<a href="#growth-analytics">Growth & Analytics<small>Strategy · Tracking · Reporting</small></a>
+<div class="dropdown"><a href="paid-advertising/index.html">Services ▾</a><div class="dropmenu">
+<a href="paid-advertising/index.html">Paid Advertising<small>Meta Ads · Google Ads</small></a>
+<a href="landing-product-pages/index.html">Landing & Product Pages<small>Portfolio · Landing · Shopify PDP</small></a>
+<a href="cro-creative/index.html">CRO & Creative<small>Audits · Copy · Creative testing</small></a>
+<a href="growth-analytics/index.html">Growth & Analytics<small>Strategy · Tracking · Reporting</small></a>
 </div></div>
+<a href="work/index.html" data-nav="work">Work</a>
 <a href="#skills-tools" data-nav="skills-tools">Skills & Tools</a>
 <a href="#about" data-nav="about">About</a>
 <a href="#contact" data-nav="contact">Contact</a>
@@ -272,7 +274,7 @@ body.door-open .home-section,body.door-open .final{display:none!important}
 <div class="form-actions"><button class="btn" id="backBtn">← Back</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </div>
 <div>
-<div class="card"><h3>Direct contact</h3><p>Prefer WhatsApp or email? Reach me directly.</p><div class="actions"><a class="btn yellow" target="_blank" rel="noopener" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp →</a><a class="btn" href="mailto:vaibhavpradhansharma94@gmail.com">Email me</a></div></div>
+<div class="card"><h3>Direct contact</h3><p>Prefer WhatsApp or email? Reach me directly.</p><div class="actions"><a class="btn yellow" target="_blank" rel="noopener" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp →</a><a class="btn" href="mailto:hello@vaibhav.scalynmedia.in">Email me</a></div></div>
 
 </div></div></div></section></div>
 <!-- DOOR PAGES -->
@@ -284,9 +286,9 @@ body.door-open .home-section,body.door-open .final{display:none!important}
 
 <footer><div class="wrap"><div class="footer-grid">
 <div><div class="brand">Vaibhav <span style="color:var(--yellow)">Pradhan Sharma</span></div><p class="small">Performance marketing, landing/product pages, CRO & creative, growth & analytics.</p><p class="small">● Available for work · Remote-first · Delhi, India</p></div>
-<div><b>Doors</b><a href="#paid-advertising">Paid Advertising</a><a href="#landing-product-pages">Landing & Product Pages</a><a href="#cro-creative">CRO & Creative</a><a href="#growth-analytics">Growth & Analytics</a></div>
-<div><b>Navigate</b><a href="#home">Home</a><a href="#skills-tools">Skills & Tools</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-<div><b>Contact</b><a href="mailto:vaibhavpradhansharma94@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://wa.me/919582692687">WhatsApp</a><a href="#contact">Project qualifier</a></div>
+<div><b>Doors</b><a href="paid-advertising/index.html">Paid Advertising</a><a href="landing-product-pages/index.html">Landing & Product Pages</a><a href="cro-creative/index.html">CRO & Creative</a><a href="growth-analytics/index.html">Growth & Analytics</a></div>
+<div><b>Navigate</b><a href="#home">Home</a><a href="work/index.html" data-nav="work">Work</a><a href="#skills-tools">Skills & Tools</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div><b>Contact</b><a href="mailto:hello@vaibhav.scalynmedia.in">Email</a><a target="_blank" rel="noopener" href="https://wa.me/919582692687">WhatsApp</a><a href="#contact">Project qualifier</a></div>
 </div><p class="small" style="margin-top:38px">© 2026 Vaibhav Pradhan Sharma — Performance Marketing & E-commerce Growth</p></div></footer>
 
 <script>
@@ -320,7 +322,7 @@ const doors={
 ['Case study','ChatGPT Ads','AI-mediated discovery and future acquisition surfaces.','assets/pdfs/chatgpt-ads.pdf','assets/thumbs/chatgpt-ads.jpg','chatgpt-ads.pdf']]}
 };
 const doorGrid=document.getElementById('doorGrid');
-doorGrid.innerHTML=Object.entries(doors).map(([slug,d])=>`<a class="door reveal" href="#${slug}"><span class="num">Door ${d.n}</span><h3>${d.title}</h3><ul>${d.subs.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>`).join('');
+doorGrid.innerHTML=Object.entries(doors).map(([slug,d])=>`<a class="door reveal" href="${slug}/index.html"><span class="num">Door ${d.n}</span><h3>${d.title}</h3><ul>${d.subs.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>`).join('');
 
 function doorHTML(slug){const d=doors[slug];const extra=slug==='landing-product-pages'?`<section style="padding-top:10px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Before / after</span><h2 style="margin-top:18px">From scattered presence<br>to one trusted link.</h2></div><p>For teachers, instructors, freelancers and professionals whose work is strong but whose online presence does not explain it clearly.</p></div><div class="before-after"><div class="ba before"><h3>Before</h3><p>Instagram-only presence, repeated DM questions, unclear services/pricing, no single link for WhatsApp, Google or visiting cards.</p></div><div class="ba after"><h3>After</h3><p>One premium page with story, services, proof, plans, timings, FAQ and one-tap WhatsApp/enquiry.</p></div></div><div class="cards" style="margin-top:22px">${['Teachers & coaches','Yoga & fitness instructors','Freelancers','Consultants & professionals','Course creators','D2C product brands'].map(x=>`<div class="card"><h3>${x}</h3><p>Portfolio/landing page structured around trust, clarity and enquiries.</p></div>`).join('')}</div></div></section>`:'';
 return `<section class="page-hero"><div class="wrap"><a class="crumb" href="#home">← Back to the doors</a><span class="eyebrow" style="margin-left:14px">Door ${d.n}</span><h1 style="margin-top:24px">${d.title}</h1><p class="lead">${d.desc}</p><div class="actions"><a class="btn primary" href="#contact">Discuss this service →</a><a class="btn" href="#proof">See PDF proof ↓</a></div></div></section>
@@ -371,7 +373,7 @@ document.getElementById('nextBtn').onclick=()=>{const s=steps[step];if(s.type===
 const msg=`Hi Vaibhav, I came across your portfolio and would like to discuss a project.%0A%0AService: ${encodeURIComponent(answers.Service||'')}%0ABudget: ${encodeURIComponent(answers.Budget||'')}%0ATiming: ${encodeURIComponent(answers.Timing||'')}%0AFor: ${encodeURIComponent(answers['Client type']||'')}%0AName: ${encodeURIComponent(document.getElementById('fName').value)}%0AContact: ${encodeURIComponent(document.getElementById('fContact').value)}%0ALink: ${encodeURIComponent(document.getElementById('fLink').value)}%0ADetails: ${encodeURIComponent(document.getElementById('fDetails').value)}`;
 window.open('https://wa.me/919582692687?text='+msg,'_blank')};renderStep();
 
-function route(){const hash=(location.hash||'#home').slice(1);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===hash));
+function route(){const hash=(location.hash||'#home').slice(1);if(doors[hash]){location.replace(hash+'/index.html');return}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===hash));
 document.body.classList.toggle('door-open',!!doors[hash]);if(doors[hash]){document.getElementById('doorPage').innerHTML=doorHTML(hash);document.getElementById('page-door').classList.add('active');document.title=doors[hash].title+' — Vaibhav Pradhan Sharma';requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))}
 else{document.getElementById('page-home').classList.add('active');document.title='Vaibhav Pradhan Sharma — Performance Marketing, Landing Pages & Growth';const target=document.getElementById('page-'+hash);if(target&&hash!=='home'){setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),40)}else{window.scrollTo({top:0,behavior:'instant'})}}
 document.getElementById('links').classList.remove('open');observeReveals()}
@@ -416,6 +418,60 @@ var ro=new ResizeObserver(()=>{if(field.clientWidth===width)return;pause();width
 
 <script>
 document.addEventListener('click',async e=>{const a=e.target.closest('.pdf-open');if(!a||!window.__assets)return;const name=a.dataset.pdf;const uri=window.__assets['assets/pdfs/'+name];if(!uri)return;e.preventDefault();const blob=await (await fetch(uri)).blob();window.open(URL.createObjectURL(new Blob([blob],{type:'application/pdf'})),'_blank');});
+</script>
+
+<style id="step3-polish">
+/* Step 3 final polish — Hallmark/Unslop QA principles: tap targets, focus,
+   subtle reveal/hover, no redesign, fonts/theme/copy unchanged. */
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+footer .footer-grid a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
+a.crumb,a.segment-mail{display:inline-flex;align-items:center;min-height:44px}
+#vpTickerPlay,#vpTickerJump{min-height:44px;padding-inline:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--violet,#5B3DF5);outline-offset:3px;border-radius:8px}
+@media(hover:hover){
+ .btn{transition:transform .18s ease,box-shadow .18s ease}
+ .btn:hover{transform:translate(-1px,-1px)}
+ footer .footer-grid a:hover,a.segment-mail:hover,a.crumb:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.s3-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.s3-reveal.s3-in{opacity:1;transform:none}
+@media(max-width:640px){
+ body{overflow-x:hidden}
+ .sticky-bar,.pdp-sticky{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .s3-reveal{opacity:1;transform:none;transition:none}
+ .btn{transition:none}
+}
+</style>
+<script id="step3-polish-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function init(root){
+  // Subtle reveal only where a page has no reveal system of its own
+  // (Growth + Work); other pages keep their approved reveal untouched.
+  if(!document.querySelector('.reveal') && !reduced && 'IntersectionObserver' in window){
+    var els=(root||document).querySelectorAll('section .card,section .segment,section .plan-card,section .faq details,.final .actions');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s3-in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){if(!el.classList.contains('s3-reveal')){el.classList.add('s3-reveal');io.observe(el)}});
+    setTimeout(function(){document.querySelectorAll('.s3-reveal:not(.s3-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('s3-in')})},2500);
+  }
+  // CRO proof videos: autoplay muted loop inline, only Sound On/Off shown.
+  document.querySelectorAll('video').forEach(function(v){
+    if(v.dataset&&v.dataset.playControlled)return;
+    v.muted=true;v.loop=true;v.autoplay=true;v.controls=false;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init(document)});
+ else init(document);
+ // Single-file door swaps: re-run for swapped-in pages.
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){init(document);break}}})
+   .observe(document.body,{childList:true,subtree:false});
+})();
 </script>
 </body>
 </html>
