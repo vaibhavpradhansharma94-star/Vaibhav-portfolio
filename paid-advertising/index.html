@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F3FF">
+<meta name="description" content="Paid advertising starter tests for brands, D2C stores, instructors and freelancers: Meta Ads and Google Ads setup with clear angles, landing-page match and tracking basics. Small controlled test, learn fast — no guaranteed ROAS.">
+<link rel="icon" href="data:,"><title>Paid Advertising — Vaibhav Pradhan Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3FF;--paper:#fff;--ink:#17142B;--muted:#55506F;--violet:#5B3DF5;--violet2:#4326D4;--yellow:#FFD23F;--line:#17142B;--soft:#ECE7FF;--shadow:8px 8px 0 var(--ink);--radius:26px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:16px;font-weight:450;letter-spacing:-.015em;color:var(--ink);background:radial-gradient(circle,#d9d0ff 1.2px,transparent 1.3px) 0 0/28px 28px,var(--bg);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+p{margin:0}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+h1,h2,h3,.brand,.btn,.door h3{font-family:"Archivo","Inter Tight",sans-serif;line-height:1.02;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(42px,5.6vw,76px);font-weight:750}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:750;letter-spacing:-.04em}
+h3{font-size:clamp(22px,2.3vw,30px);font-weight:700}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--muted);max-width:760px}
+section{padding:78px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-family:"Space Grotesk",monospace;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.dot{width:9px;height:9px;border-radius:50%;background:#087653;box-shadow:0 0 0 5px rgba(8,118,83,.16);flex:none}
+.crumb{font-family:"Space Grotesk",monospace;font-weight:700;color:var(--violet2);text-transform:uppercase;letter-spacing:.08em;font-size:13px;display:inline-block;padding:8px 2px}
+.crumb:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--line);border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .18s;background:#fff;cursor:pointer;text-align:center;min-height:48px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.primary:hover{background:var(--violet2)}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.section-head p{max-width:520px;color:var(--muted);font-size:18px}
+.tag{display:inline-block;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px;font-size:13px;font-weight:700}
+.tag.spec{background:#FFF3D6}
+.tick{color:#087653;font-weight:900}
+
+/* header — same as the live site */
+header{position:sticky;top:0;z-index:50;background:rgba(246,243,255,.92);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:750;letter-spacing:-.04em;font-size:19px}
+.brand span{color:var(--violet)}
+.links{display:flex;align-items:center;gap:26px;font-weight:550}
+.links>a,.dropdown>a{position:relative;padding:6px 0}
+.links>a:after,.dropdown>a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:var(--yellow);transition:.25s}
+.links>a:hover:after,.dropdown>a:hover:after,.dropdown>a.active:after{right:0}
+.dropdown{position:relative}
+.dropmenu{position:absolute;top:38px;left:-18px;width:290px;background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:10px;display:none}
+.dropdown:hover .dropmenu,.dropdown:focus-within .dropmenu{display:block}
+.dropmenu a{display:block;padding:12px 14px;border-radius:13px}
+.dropmenu a:hover{background:var(--soft)}
+.dropmenu a.current{background:#FFF3D6}
+.dropmenu small{display:block;color:var(--muted);font-weight:500}
+.links .btn{padding:11px 19px}
+.burger{display:none;border:2px solid var(--line);background:var(--yellow);border-radius:14px;padding:9px 13px;font-weight:900;cursor:pointer;min-height:44px}
+
+/* door hero */
+.page-hero{padding:64px 0 70px;position:relative;overflow:hidden}
+.page-hero:before{content:"DOOR 01";position:absolute;right:-16px;top:18px;font-family:"Archivo",sans-serif;font-size:clamp(80px,13vw,190px);font-weight:900;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px rgba(91,61,245,.13);pointer-events:none;line-height:1}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;margin-top:30px;position:relative;z-index:1}
+.hero-grid h1{margin-bottom:22px}
+.role{display:inline-block;background:var(--ink);color:var(--yellow);padding:2px 16px 8px;border-radius:16px;transform:rotate(-1.5deg)}
+.status{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:34px;font-family:"Space Grotesk",monospace;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;list-style:none;padding:0}
+.status li{display:flex;align-items:center;gap:8px}
+.frame{background:#fff;border:3px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:10px 10px 0 var(--ink)}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:2px solid var(--line);background:#fff}
+.frame-bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none}
+.frame-bar i:first-child{background:#FF8A80}.frame-bar i:nth-child(2){background:var(--yellow)}.frame-bar i:nth-child(3){background:#7EE2A8}
+.frame-url{margin-left:6px;font-family:"Space Grotesk",monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame-bar .tag{margin-left:auto;flex:none}
+
+/* audit board — hero visual */
+.audit-board{transform:rotate(-1deg)}
+.audit-body{padding:24px;display:grid;gap:14px}
+.audit-body h3{font-size:24px}
+.friction{display:grid;gap:10px}
+.friction div{display:flex;gap:11px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:600;background:#fff}
+.friction div b{font-family:"Archivo",sans-serif;white-space:nowrap}
+.friction .x{color:#C2410C;font-weight:900;flex:none}
+.friction .ok{color:#087653;font-weight:900;flex:none}
+.friction .fix{background:#E9F8EF}
+.framework-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.framework-pills span{border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;background:var(--soft)}
+.framework-pills span:last-child{background:var(--yellow)}
+.framework-pills em{font-style:normal;font-weight:900;color:var(--violet2)}
+.hero-caption{margin-top:20px;font-size:14.5px;color:var(--muted);font-weight:600;max-width:52ch}
+
+/* segment selector */
+.segments{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.segment{border:3px solid var(--line);border-radius:var(--radius);box-shadow:7px 7px 0 var(--ink);padding:26px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.segment:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.segment:nth-child(1){background:#FFD6E8}.segment:nth-child(2){background:#ECE7FF}.segment:nth-child(3){background:#FFF3D6}
+.segment:nth-child(4){background:#FFE585}.segment:nth-child(5){background:#C9F2DF}.segment:nth-child(6){background:#fff}
+.segment .for{font-family:"Space Grotesk",monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--violet2)}
+.segment h3{margin:12px 0 8px}
+.segment p{color:#38324F;font-weight:550}
+.segment .btn{margin-top:22px;width:100%;padding:14px 16px}
+.segment-mail{align-self:center;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--violet2);padding:8px 4px;min-height:36px}
+.segment-mail:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* before / after */
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ba{border:3px solid var(--line);border-radius:28px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+.ba.before{background:#fff}
+.ba.after{background:var(--yellow)}
+.ba h3{margin-bottom:14px}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-weight:600;font-size:16px}
+.ba li{display:flex;gap:10px;align-items:flex-start}
+.ba .mark{flex:none;font-weight:900}
+.ba.before .mark{color:#C2410C}
+.ba.after .mark{color:#087653}
+
+/* proof — AI creative videos */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:auto;align-items:start}
+.video-card{background:#fff;border:3px solid var(--line);border-radius:var(--radius);box-shadow:8px 8px 0 var(--ink);padding:22px}
+.video-card:nth-child(2){box-shadow:8px 8px 0 var(--violet)}
+.phone{width:min(330px,100%);margin:auto;background:var(--ink);border:3px solid var(--line);border-radius:40px;padding:12px}
+.phone-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px 12px;color:#fff;font-family:"Space Grotesk",monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.phone-bar .rec{color:var(--yellow)}
+.video-wrap{position:relative}
+.video-wrap video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:30px;background:#000;display:block}
+.sound-btn{position:absolute;right:14px;bottom:14px;border:2px solid var(--line);border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 16px;font-family:"Archivo",sans-serif;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+.sound-btn[aria-pressed="true"]{background:var(--ink);color:var(--yellow);border-color:var(--yellow)}
+.video-card h3{margin:20px 0 8px;font-size:24px}
+.video-card p{color:var(--muted);font-size:15.5px}
+.video-card .tag{margin:0 0 4px}
+.proof-copy{max-width:920px;margin:34px auto 0}
+.proof-copy ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-weight:600;font-size:15.5px}
+.proof-copy ul li{display:flex;gap:10px}
+.honest-note{margin-top:24px;background:#FFF3D6;border:2px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px 20px;font-weight:650}
+.honest-note b{font-family:"Archivo",sans-serif}
+.more-proof{margin-top:18px;font-size:14.5px;color:var(--muted);font-weight:600}
+
+/* PDF proof library */
+.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pdf{background:#fff;border:2px solid var(--line);border-radius:26px;padding:14px;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;min-height:300px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.pdf:hover{transform:translateY(-8px) rotateX(2deg)}
+.pdf-thumb{position:relative;display:block;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:20px;aspect-ratio:16/10}
+.pdf-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;transition:transform .5s}
+.pdf:hover .pdf-thumb img{transform:scale(1.06) rotate(-1deg)}
+.pdf-thumb span{position:absolute;right:12px;bottom:12px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.pdf .kind{font-family:"Space Grotesk",monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--violet2);padding:0 10px}
+.pdf h3{font-size:24px;margin:12px 0;padding:0 10px}
+.pdf p{color:var(--muted);padding:0 10px}
+.pdf>a.pdf-open{margin-top:auto;padding:18px 10px 10px;font-weight:800;color:var(--violet2);min-height:44px}
+.pdf>a.pdf-open:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* what I check */
+.check-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center}
+.funnel{background:#fff;border:3px solid var(--line);border-radius:24px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;transform:rotate(-1deg)}
+.funnel-body{padding:22px;display:grid;gap:12px}
+.funnel-step{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:13px 16px;font-weight:700}
+.funnel-step b{font-family:"Archivo",sans-serif}
+.funnel-step span{margin-left:auto;font-family:"Space Grotesk",monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet2);text-align:right}
+.funnel-step.s1{background:#ECE7FF;margin-right:0}
+.funnel-step.s2{background:#FFF3D6;margin-right:8%}
+.funnel-step.s3{background:#FFD6E8;margin-right:16%}
+.funnel-step.s4{background:#C9F2DF;margin-right:24%}
+.funnel-step.s5{background:var(--yellow);margin-right:32%}
+.anatomy{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.anatomy li{display:flex;gap:12px;font-weight:600;align-items:flex-start}
+.anatomy .tick{background:#E9F8EF;border:1.5px solid var(--line);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;margin-top:1px}
+.anatomy b{font-family:"Archivo",sans-serif}
+.anatomy span{color:var(--muted);font-weight:550}
+
+/* plan */
+.get-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+.checks-card{background:#fff;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.checks li{display:flex;gap:11px;font-weight:600;font-size:16px;align-items:flex-start}
+.checks .tick{background:#E9F8EF;border:1.5px solid var(--line);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;margin-top:1px}
+.scope-tags{margin-top:26px}
+.plan-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:26px}
+.plan-card{border:3px solid var(--line);border-radius:var(--radius);box-shadow:8px 8px 0 var(--ink);padding:30px}
+.plan-card.included{background:var(--yellow)}
+.plan-card.optional{background:#fff}
+.plan-card h3{margin-bottom:18px}
+.plan-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-weight:600}
+.plan-card li{display:flex;gap:10px;align-items:flex-start}
+.plan-note{margin-top:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:24px 28px}
+.plan-note p{font-weight:650;font-size:17px;max-width:56ch}
+.plan-note p span{color:var(--violet2)}
+
+/* process */
+.process{background:var(--ink);color:#fff;border-block:3px solid var(--line)}
+.process .lead{color:#D9D4F5}
+.framework{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.step{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:5px 5px 0 var(--violet)}
+.step b{font-family:"Archivo",sans-serif;font-size:34px;color:var(--violet);display:block;line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:15.5px}
+.process-note{margin-top:36px;background:#23203F;border:2px solid #45406B;border-radius:var(--radius);padding:26px 30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.process-note p{font-size:17px;font-weight:600;max-width:58ch}
+.process-note p span{color:var(--yellow)}
+
+/* faq */
+.grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:46px;align-items:start}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 24px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
+.faq details:first-child{margin-top:0}
+.faq summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:500;color:var(--violet);flex:none;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);padding-bottom:20px;max-width:66ch}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;perspective:1200px;padding-bottom:10px}
+.door{min-height:380px;border:3px solid var(--line);border-radius:999px 999px 30px 30px;padding:34px 52px 28px 28px;position:relative;overflow:hidden;box-shadow:10px 12px 0 var(--ink),inset 0 1px 0 rgba(255,255,255,.75);background-image:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,0) 42%,rgba(23,20,43,.07));display:flex;flex-direction:column;transform:perspective(1200px) rotateY(-7deg);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.door:before{content:"";position:absolute;inset:18px;border:2px solid rgba(23,20,43,.22);border-radius:999px 999px 24px 24px;pointer-events:none;z-index:0}
+.door>*{position:relative;z-index:1}
+.door:nth-child(1){background-color:#DCD2FF}
+.door:nth-child(2){background-color:#FFE585}
+.door:nth-child(3){background-color:#FFD6E8}
+.door:nth-child(4){background-color:#C9F2DF}
+.doors:hover .door{filter:saturate(.75) brightness(.97)}
+.doors a.door:hover{filter:none;transform:perspective(1200px) rotateY(-24deg) translateY(-12px)}
+.door.current{transform:none}
+.door .num{align-self:center;font-family:"Space Grotesk",monospace;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.72);border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px}
+.door h3{text-align:center;margin-top:44px;font-size:26px;line-height:1.1}
+.door p{text-align:center;color:#38324F;font-size:14.5px;line-height:1.55;margin-top:12px}
+.door .enter{margin-top:auto;padding-top:24px;align-self:center;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;font-family:"Archivo",sans-serif}
+.door.current .enter{background:var(--violet)}
+.door-handle{position:absolute!important;right:20px;top:58%;width:38px;height:12px;border:2px solid var(--ink);border-radius:999px;background:linear-gradient(180deg,#fff,#d8d2ff);box-shadow:3px 3px 0 var(--ink);z-index:3!important}
+.door-handle:before{content:"";position:absolute;left:-10px;top:-7px;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow)}
+
+/* final + footer */
+.final{background:var(--violet);color:#fff;border-top:3px solid var(--line);padding:86px 0}
+.final h2{font-size:clamp(42px,6vw,76px);max-width:16ch}
+.final .yellow-text{color:var(--yellow)}
+.final p{color:#E4DEFF;font-size:18px;max-width:54ch;margin-top:20px}
+.final .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.final-mail{margin-top:22px;font-size:15.5px;color:#E4DEFF}
+.final-mail a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+footer{background:var(--ink);color:#fff;padding:54px 0 34px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,.7fr);gap:34px}
+.footer-grid a{display:block;color:#D9D4F5;margin:8px 0;padding:6px 0;min-height:36px}
+.footer-grid a:hover{color:var(--yellow)}
+.small{color:#BDB6DE;font-size:14px;margin-top:10px}
+.sticky-bar{display:none}
+html.js .reveal{opacity:1;transform:none}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .reveal{opacity:1;transform:none}
+  .door,.doors a.door:hover{transform:none!important}
+}
+@media(max-width:980px){
+  .links{display:none;position:absolute;top:76px;left:20px;right:20px;background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;flex-direction:column;align-items:flex-start;gap:14px}
+  .links.open{display:flex}
+  .dropmenu{position:static;display:block;box-shadow:none;border:0;padding:4px 0 4px 16px;width:auto}
+  .burger{display:block}
+  .hero-grid,.grid2,.get-grid,.check-grid{grid-template-columns:1fr}
+  .doors{grid-template-columns:repeat(2,1fr)}
+  .pdf-grid,.segments{grid-template-columns:repeat(2,1fr)}
+  .framework{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  .nav{height:68px}
+  .links{top:68px;left:14px;right:14px}
+  .brand{font-size:16px}
+  h1{font-size:42px}
+  h2{font-size:34px}
+  section{padding:56px 0}
+  .page-hero{padding:40px 0 56px}
+  .section-head{display:block}
+  .section-head p{margin-top:14px}
+  .before-after,.pdf-grid,.framework,.doors,.segments,.plan-grid,.video-grid,.proof-copy ul{grid-template-columns:1fr}
+  .video-card{padding:16px}
+  .audit-board,.funnel,.phone{transform:none}
+  .plan-card{padding:24px}
+  .plan-note .btn{flex:1 1 100%}
+  .door{min-height:340px;transform:none}
+  .checks{grid-template-columns:1fr}
+  .checks-card{padding:24px}
+  .actions .btn{flex:1 1 100%}
+  .footer-grid{grid-template-columns:1fr}
+  footer{padding-bottom:118px}
+  .sticky-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(246,243,255,.96);backdrop-filter:blur(10px);border-top:2px solid var(--line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-bar .btn{min-height:52px;padding:12px 16px;font-size:15px;box-shadow:4px 4px 0 var(--ink)}
+  .sticky-bar .btn.primary{flex:1}
+}
+
+.segment .glyph{font-size:34px;line-height:1;margin-bottom:14px}
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.cert{background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:12px;display:block;transition:transform .25s,box-shadow .25s}
+.cert:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.cert img{border:1.5px solid var(--line);border-radius:12px;aspect-ratio:4/3;object-fit:contain;background:#fff;width:100%}
+.cert b{display:block;font-family:"Archivo",sans-serif;font-size:15px;line-height:1.25;margin:12px 4px 2px}
+.cert span{display:block;color:var(--muted);font-size:13.5px;font-weight:600;margin:0 4px 4px}
+@media(max-width:980px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cert-grid{grid-template-columns:1fr 1fr;gap:14px}.cert b{font-size:13.5px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="brand" href="../index.html#home">Vaibhav <span>Pradhan Sharma</span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+<nav class="links" id="links">
+<a href="../index.html#home">Home</a>
+<div class="dropdown"><a href="index.html" class="active">Services ▾</a><div class="dropmenu">
+<a href="index.html" class="current" aria-current="page">Paid Advertising<small>Meta Ads · Google Ads</small></a>
+<a href="../landing-product-pages/index.html">Landing &amp; Product Pages<small>Portfolio · Landing · Shopify PDP</small></a>
+<a href="../cro-creative/index.html">CRO &amp; Creative<small>Audits · Copy · Creative testing</small></a>
+<a href="../growth-analytics/index.html">Growth &amp; Analytics<small>Strategy · Tracking · Reporting</small></a>
+</div></div>
+<a href="../work/index.html">Work</a>
+<a href="../index.html#skills-tools">Skills &amp; Tools</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#contact">Contact</a>
+<a class="btn yellow" href="../index.html#contact">Discuss a project →</a>
+</nav></div></header>
+<main id="paid-advertising">
+<section class="page-hero"><div class="wrap">
+<div class="hero-top"><a class="crumb" href="../index.html#home">← Back to the doors</a><span class="eyebrow"><i class="dot"></i> Door 01 · Paid Advertising · Meta Ads · Google Ads</span></div>
+<div class="hero-grid"><div>
+<h1>Test ads small.<br>Learn fast.<br><span class="role">Scale what works.</span></h1>
+<p class="lead">A starter test system for brands, D2C stores, instructors and freelancers — clear angles, a page that matches the ad, tracking basics, small controlled spend. Not random boosting.</p>
+<div class="actions"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Send my link on WhatsApp</a><a class="btn" href="#proof">See the proof ↓</a></div>
+<ul class="status"><li><span class="tick">✓</span> Starter test system</li><li><span class="tick">✓</span> Ad spend stays yours</li><li><span class="tick">✓</span> No ROAS promises</li></ul>
+</div><div>
+<div class="frame audit-board" aria-label="How a starter ad test is structured">
+<div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">Starter test</span><span class="tag spec">How I run it</span></div>
+<div class="audit-body"><h3>Small test. Clear signal.</h3>
+<div class="friction">
+<div><span class="ok">✓</span><p><b>Offer + page check</b> — ad and landing page say the same thing</p></div>
+<div><span class="ok">✓</span><p><b>2–3 clear angles</b> — tested against each other, not one guess</p></div>
+<div><span class="ok">✓</span><p><b>Small controlled budget</b> — you decide the spend, always</p></div>
+<div class="fix"><span class="ok">→</span><p><b>Read the numbers</b> — kill, fix or scale. No vanity metrics</p></div>
+</div>
+<div class="framework-pills" aria-label="Framework: Customer, Offer, Creative, Traffic, Conversion"><span>Customer</span><em>→</em><span>Offer</span><em>→</em><span>Creative</span><em>→</em><span>Traffic</span><em>→</em><span>Conversion</span></div>
+</div></div>
+<p class="hero-caption">Meta Ads setup &amp; management · Google Search &amp; Shopping · Retargeting. The test tells us what's worth scaling — before big money goes in.</p>
+</div></div></div></section>
+
+<section id="testimonials" style="padding-top:10px"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Client testimonials</span><h2 style="margin-top:18px">Real reviews,<br>coming soon.</h2></div></div>
+<div class="reveal" style="background:#fff;border:3px dashed var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;max-width:760px"><p style="margin:0;font-size:18px;font-weight:600;color:var(--muted)">First client reviews for this door will appear here — real words only, nothing invented. Want to be the first name on this wall?</p><div class="actions" style="margin-top:22px"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising.%20Here%27s%20my%20link%3A" target="_blank" rel="noopener">Start the conversation →</a></div></div>
+</div></section>
+
+<section id="recent-work" style="padding-top:10px"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Recent work</span><h2 style="margin-top:18px">Recent work,<br>coming soon.</h2></div></div>
+<div class="reveal" style="background:#fff;border:3px dashed var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;max-width:760px"><p style="margin:0;font-size:18px;font-weight:600;color:var(--muted)">Client work for this door will be shown here as it ships. Until then, my thinking and case studies live on the Work page — labelled honestly as real, spec or case study.</p><div class="actions" style="margin-top:22px"><a class="btn primary" href="../work/index.html">See the Work page →</a></div></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Before / after</span><h2 style="margin-top:18px">Boosting vs<br>a test system.</h2></div>
+<p>Most ad money doesn't fail on targeting. It fails on no angle, no page match, and no plan to read the result.</p></div>
+<div class="before-after reveal">
+<div class="ba before"><h3>Random boosting</h3><ul>
+<li><span class="mark">✕</span> One post, boosted, fingers crossed</li>
+<li><span class="mark">✕</span> Ad says one thing, page says another</li>
+<li><span class="mark">✕</span> Budget spent, nobody knows what worked</li>
+<li><span class="mark">✕</span> “ROAS guaranteed” — by someone selling a course</li></ul></div>
+<div class="ba after"><h3>Starter test system</h3><ul>
+<li><span class="mark">✓</span> Clear angles, tested side by side</li>
+<li><span class="mark">✓</span> Landing page matches the ad's promise</li>
+<li><span class="mark">✓</span> Tracking basics on before spend starts</li>
+<li><span class="mark">✓</span> Honest read: kill, fix, or scale</li></ul></div></div>
+<div class="actions reveal"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Start my test →</a><a class="btn" href="mailto:hello@vaibhav.scalynmedia.in?subject=Paid%20Advertising%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%0A%0AMy%20website%20/%20profile%20link%3A%0AWhat%20I%20sell/offer%3A%0A">Email instead</a></div>
+</div></section>
+
+<section id="looking-for" style="padding-top:10px"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Start here</span><h2 style="margin-top:18px">What are you<br>looking for?</h2></div>
+<p>Pick the one that sounds like you. One tap opens WhatsApp with it pre-filled — just add your link.</p></div>
+<div class="segments reveal"><article class="segment"><span class="glyph" aria-hidden="true">◎</span><span class="for">Meta · Instagram / Facebook</span><h3>Meta ads starter test</h3><p>One offer, a few clear angles, small controlled spend. Learn what gets clicks and enquiries before scaling anything.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20a%20Meta%20ads%20starter%20test.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Meta%20ads%20starter%20test&body=Hi%20Vaibhav%2C%20I%20want%20a%20Meta%20ads%20starter%20test.%20Here%27s%20my%20website%20/%20profile%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+<article class="segment"><span class="glyph" aria-hidden="true">⌕</span><span class="for">Google · Search intent</span><h3>Google search ads</h3><p>Show up when people are already searching for what you sell. Tight keywords, clear ad copy, page that matches.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20Google%20search%20ads.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Google%20search%20ads&body=Hi%20Vaibhav%2C%20I%20want%20Google%20search%20ads.%20Here%27s%20my%20website%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+<article class="segment"><span class="glyph" aria-hidden="true">▦</span><span class="for">Google · Shopping</span><h3>Google shopping / product ads</h3><p>Your products in front of buyers comparing options — feed basics, product titles and structure cleaned up.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20Google%20shopping%20/%20product%20ads%20for%20my%20store.%20Here%27s%20my%20store%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Google%20shopping%20/%20product%20ads&body=Hi%20Vaibhav%2C%20I%20want%20Google%20shopping%20/%20product%20ads%20for%20my%20store.%20Here%27s%20my%20store%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+<article class="segment"><span class="glyph" aria-hidden="true">✉</span><span class="for">Instructors · Teachers</span><h3>Lead / enquiry ads</h3><p>Batches, classes or sessions to fill? Ads built to send enquiries to WhatsApp or your page — not just views.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20lead%20/%20enquiry%20ads%20for%20my%20classes%20/%20sessions.%20Here%27s%20my%20profile%20/%20page%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Lead%20/%20enquiry%20ads&body=Hi%20Vaibhav%2C%20I%20want%20lead%20/%20enquiry%20ads%20for%20my%20classes%20/%20sessions.%20Here%27s%20my%20profile%20/%20page%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+<article class="segment"><span class="glyph" aria-hidden="true">↺</span><span class="for">Retargeting · Warm audience</span><h3>Retargeting setup</h3><p>People visited but didn't enquire or buy. Bring them back with a clear next step instead of starting from zero.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20retargeting%20set%20up.%20Here%27s%20my%20website%20/%20store%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Retargeting%20setup&body=Hi%20Vaibhav%2C%20I%20want%20retargeting%20set%20up.%20Here%27s%20my%20website%20/%20store%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+<article class="segment"><span class="glyph" aria-hidden="true">✓</span><span class="for">Audit · Fix</span><h3>Ad account audit / fix</h3><p>Ads running but unclear? A plain-words check of structure, targeting, creative and tracking — and what to fix first.</p><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20my%20ad%20account%20audited%20/%20fixed.%20Here%27s%20my%20website%20/%20store%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Ad%20account%20audit%20/%20fix&body=Hi%20Vaibhav%2C%20I%20want%20my%20ad%20account%20audited%20/%20fixed.%20Here%27s%20my%20website%20/%20store%20link%3A%0A%0AMy%20link%3A%0A">or email instead</a></article>
+</div>
+</div></section>
+
+<section id="proof" style="padding-top:10px"><div class="wrap">
+
+
+
+<h3 class="reveal" style="margin-top:44px">Certifications behind this door</h3>
+<div class="cert-grid reveal"><a class="cert" href="../assets/certs/cert-05.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/certs/cert-05.webp" alt="Google Ads Search Certification certificate"><b>Google Ads Search Certification</b><span>Google · tap to view</span></a>
+<a class="cert" href="../assets/certs/cert-12.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/certs/cert-12.webp" alt="AI-Powered Performance Ads Certification certificate"><b>AI-Powered Performance Ads Certification</b><span>Google · tap to view</span></a>
+<a class="cert" href="../assets/certs/cert-13.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/certs/cert-13.webp" alt="AI-Powered Shopping Ads Certification certificate"><b>AI-Powered Shopping Ads Certification</b><span>Google · tap to view</span></a>
+<a class="cert" href="../assets/certs/cert-04.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/certs/cert-04.webp" alt="Performance Marketing Course Completion certificate"><b>Performance Marketing Course Completion</b><span>Tutedude · tap to view</span></a>
+</div>
+<div class="actions reveal"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Want this thinking on your ads? →</a><a class="btn" href="mailto:hello@vaibhav.scalynmedia.in?subject=Paid%20Advertising%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%0A%0AMy%20website%20/%20profile%20link%3A%0AWhat%20I%20sell/offer%3A%0A">Email instead</a></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="get-grid"><div class="reveal"><span class="eyebrow">The plan · What's included</span>
+<h2 style="margin-top:18px">One test.<br>Clear scope.</h2>
+<p class="lead" style="margin-top:16px">Start with a small controlled test on one offer. Scale only what the numbers support. <b>Ad spend is separate, paid by you directly to Meta/Google, and decided by you</b> — it never passes through me.</p>
+<div class="scope-tags"><span class="tag">Meta Ads setup &amp; management</span><span class="tag">Google Search &amp; Shopping</span><span class="tag">Retargeting</span><span class="tag">Campaign structure</span><span class="tag">Audience research</span><span class="tag">Creative testing support</span></div>
+<div class="actions"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Start with my link →</a></div></div>
+<div class="checks-card reveal"><ul class="checks">
+<li><span class="tick">✓</span> Offer + landing page check before any spend</li>
+<li><span class="tick">✓</span> Campaign structure built clean, not boosted posts</li>
+<li><span class="tick">✓</span> 2–3 ad angles written and tested</li>
+<li><span class="tick">✓</span> Audience / keyword research for your niche</li>
+<li><span class="tick">✓</span> Pixel / conversion tracking basics verified</li>
+<li><span class="tick">✓</span> Retargeting audience set up from day one</li>
+<li><span class="tick">✓</span> Plain-words read of results: kill, fix, scale</li>
+<li><span class="tick">✓</span> Next-step plan based on your real numbers</li>
+</ul></div></div>
+<div class="plan-grid reveal">
+<div class="plan-card included"><h3>Included in the plan</h3><ul>
+<li><span class="tick">✓</span> Starter test setup on Meta and/or Google</li>
+<li><span class="tick">✓</span> Angles + ad copy for the test</li>
+<li><span class="tick">✓</span> Tracking basics checked before launch</li>
+<li><span class="tick">✓</span> Monitoring during the test window</li>
+<li><span class="tick">✓</span> Honest results read + next move</li></ul></div>
+<div class="plan-card optional"><h3>Optional add-ons</h3><ul>
+<li><span>+</span> Ongoing management after the test</li>
+<li><span>+</span> Landing / product page built to match the ad</li>
+<li><span>+</span> AI UGC / creative variations for testing</li>
+<li><span>+</span> Retargeting funnel build-out</li>
+<li><span>+</span> Monthly reporting sheet</li></ul></div></div>
+<div class="plan-note reveal"><p>No locked price on this page, on purpose. <span>Service price is discussed after scope</span> — and ad spend is always separate, set by you. You approve both before anything launches.</p>
+<a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Start the conversation →</a></div>
+</div></section>
+
+<section class="process"><div class="wrap">
+<div class="reveal"><span class="eyebrow">How it works</span><h2 style="margin-top:18px">Check. Angle.<br>Test. Read.</h2>
+<p class="lead" style="margin-top:16px">Four steps. You see the structure and the spend at every stage — nothing launches without your OK.</p></div>
+<div class="framework reveal">
+<div class="step"><b>01</b><h3>Offer + page check</h3><p>Send your link. I check the offer and page first — ads can't fix a page that doesn't convince.</p></div>
+<div class="step"><b>02</b><h3>Angles + creative</h3><p>2–3 clear angles, ad copy, audience/keywords, tracking basics. You approve before launch.</p></div>
+<div class="step"><b>03</b><h3>Small test launch</h3><p>Controlled budget you set, paid by you to the platform. We watch signals, not vanity metrics.</p></div>
+<div class="step"><b>04</b><h3>Read numbers, next move</h3><p>Plain-words verdict: kill it, fix it, or scale it — with the reasoning shown.</p></div>
+</div>
+<div class="process-note reveal"><p>Pricing is discussed <span>after</span> we've looked at your offer together and agreed the scope. Ad spend stays in your account, under your control.</p>
+<a class="btn yellow" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Send my link</a></div>
+</div></section>
+
+<section><div class="wrap grid2">
+<div class="reveal"><span class="eyebrow">FAQ</span><h2 style="margin-top:18px">Before we spend<br>a rupee.</h2>
+<p class="lead" style="margin-top:16px">Still unsure? Ask directly on WhatsApp — straight answer, no sales script.</p>
+<div class="actions"><a class="btn" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20have%20a%20question%20about%20paid%20advertising%3A" target="_blank" rel="noopener">Ask on WhatsApp →</a></div></div>
+<div class="faq reveal">
+<details><summary>How much ad budget do I need?</summary><p>That depends on your offer and market — and it's your call, always. The starter test is designed to be small and controlled: enough to get a real signal, not enough to hurt. We'll agree a sensible test budget together before launch, and it goes from your account directly to Meta/Google.</p></details>
+<details><summary>Can you guarantee ROAS or sales?</summary><p>No — and be careful with anyone who does. Ads amplify an offer; they don't invent demand. What I guarantee is structure: clear angles, page match, tracking basics and an honest read of the numbers, so your test budget buys real information either way.</p></details>
+<details><summary>How long does a starter test take?</summary><p>Setup and angles come first, then the test runs long enough to collect a meaningful signal for your budget and niche. You'll know the timeline before we launch — no open-ended “let it run” while spend drains.</p></details>
+<details><summary>What access do you need from me?</summary><p>Partner/employee access to your ad account and page — never your password, and you can remove access anytime. If you don't have an ad account yet, I'll guide the setup so everything stays owned by you.</p></details>
+<details><summary>I don't have a landing page yet. Can we still run ads?</summary><p>We can, but the page is half the result. If your current page or profile doesn't match the ad's promise, I'll say so in the offer check — and a matching landing page can be added as an add-on before we spend.</p></details>
+<details><summary>What does your service cost?</summary><p>It depends on scope — a Meta starter test and a Meta + Google setup with retargeting aren't the same job. You'll know the exact service price after our first conversation, before committing. Ad spend is always separate.</p></details>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">The doors</span><h2 style="margin-top:18px">Four doors.<br>One operator.</h2></div>
+<p>You're inside Door 01. The other three doors are exactly where you left them.</p></div>
+<div class="doors reveal">
+<div class="door current" aria-current="page"><span class="num">Door 01</span><h3>Paid Advertising</h3><p>Meta Ads · Google Ads · Retargeting</p><span class="door-handle" aria-hidden="true"></span><span class="enter">You're here</span></div>
+<a class="door" href="../landing-product-pages/index.html"><span class="num">Door 02</span><h3>Landing &amp; Product Pages</h3><p>Portfolio pages · Landing pages · Shopify PDPs</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+<a class="door" href="../cro-creative/index.html"><span class="num">Door 03</span><h3>CRO &amp; Creative</h3><p>CRO audits · Copy · Creative testing</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+<a class="door" href="../growth-analytics/index.html"><span class="num">Door 04</span><h3>Growth &amp; Analytics</h3><p>Strategy · Tracking · Reporting</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+</div></div></section>
+
+<section class="final"><div class="wrap reveal">
+<h2>Send the link. Let's design <span class="yellow-text">your first test.</span></h2>
+<p>Your website, store or profile — one link on WhatsApp is enough to start.</p>
+<div class="actions"><a class="btn yellow" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Send my link on WhatsApp</a><a class="btn ghost" href="mailto:hello@vaibhav.scalynmedia.in?subject=Paid%20Advertising%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%0A%0AMy%20website%20/%20profile%20link%3A%0AWhat%20I%20sell/offer%3A%0A">Email instead</a></div>
+<p class="final-mail">Prefer email? <a href="mailto:hello@vaibhav.scalynmedia.in?subject=Paid%20Advertising%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%0A%0AMy%20website%20/%20profile%20link%3A%0AWhat%20I%20sell/offer%3A%0A">hello@vaibhav.scalynmedia.in</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid">
+<div><div class="brand">Vaibhav <span style="color:var(--yellow)">Pradhan Sharma</span></div><p class="small">Performance marketing, landing/product pages, CRO &amp; creative, growth &amp; analytics.</p><p class="small">● Available for work · Remote-first · Delhi, India</p></div>
+<div><b>Doors</b><a href="index.html">Paid Advertising</a><a href="../landing-product-pages/index.html">Landing &amp; Product Pages</a><a href="../cro-creative/index.html">CRO &amp; Creative</a><a href="../growth-analytics/index.html">Growth &amp; Analytics</a></div>
+<div><b>Navigate</b><a href="../index.html#home">Home</a><a href="../work/index.html">Work</a><a href="../index.html#skills-tools">Skills &amp; Tools</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+<div><b>Contact</b><a href="mailto:hello@vaibhav.scalynmedia.in">hello@vaibhav.scalynmedia.in</a><a target="_blank" rel="noopener" href="https://wa.me/919582692687">WhatsApp</a><a href="../index.html#contact">Project qualifier</a></div>
+</div><p class="small" style="margin-top:38px">© 2026 Vaibhav Pradhan Sharma — Performance Marketing &amp; E-commerce Growth</p></div></footer>
+<div class="sticky-bar"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20paid%20advertising%20%28Meta%20/%20Google%20Ads%29.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">Send my link</a><a class="btn" href="#proof">See proof</a></div>
+<script>
+document.documentElement.classList.add('js');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash || location.hash === '#paid-advertising') window.scrollTo(0, 0);
+var burger = document.getElementById('burger'); var links = document.getElementById('links');
+burger.addEventListener('click', function(){ var open = links.classList.toggle('open'); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+links.addEventListener('click', function(e){ if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); } });
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){ entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1}) : null;
+document.querySelectorAll('.reveal').forEach(function(el){ if (io) io.observe(el); else el.classList.add('in'); });
+</script>
+<style id="step3-polish">
+/* Step 3 final polish — Hallmark/Unslop QA principles: tap targets, focus,
+   subtle reveal/hover, no redesign, fonts/theme/copy unchanged. */
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+footer .footer-grid a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
+a.crumb,a.segment-mail{display:inline-flex;align-items:center;min-height:44px}
+#vpTickerPlay,#vpTickerJump{min-height:44px;padding-inline:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--violet,#5B3DF5);outline-offset:3px;border-radius:8px}
+@media(hover:hover){
+ .btn{transition:transform .18s ease,box-shadow .18s ease}
+ .btn:hover{transform:translate(-1px,-1px)}
+ footer .footer-grid a:hover,a.segment-mail:hover,a.crumb:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.s3-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.s3-reveal.s3-in{opacity:1;transform:none}
+@media(max-width:640px){
+ body{overflow-x:hidden}
+ .sticky-bar,.pdp-sticky{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .s3-reveal{opacity:1;transform:none;transition:none}
+ .btn{transition:none}
+}
+</style>
+<script id="step3-polish-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function init(root){
+  // Subtle reveal only where a page has no reveal system of its own
+  // (Growth + Work); other pages keep their approved reveal untouched.
+  if(!document.querySelector('.reveal') && !reduced && 'IntersectionObserver' in window){
+    var els=(root||document).querySelectorAll('section .card,section .segment,section .plan-card,section .faq details,.final .actions');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s3-in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){if(!el.classList.contains('s3-reveal')){el.classList.add('s3-reveal');io.observe(el)}});
+    setTimeout(function(){document.querySelectorAll('.s3-reveal:not(.s3-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('s3-in')})},2500);
+  }
+  // CRO proof videos: autoplay muted loop inline, only Sound On/Off shown.
+  document.querySelectorAll('video').forEach(function(v){
+    if(v.dataset&&v.dataset.playControlled)return;
+    v.muted=true;v.loop=true;v.autoplay=true;v.controls=false;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init(document)});
+ else init(document);
+ // Single-file door swaps: re-run for swapped-in pages.
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){init(document);break}}})
+   .observe(document.body,{childList:true,subtree:false});
+})();
+</script>
+</body></html>
