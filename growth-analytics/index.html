@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F3FF">
+<meta name="description" content="Growth & analytics: GA4 and event tracking, Meta Pixel checks, funnel clarity and simple reporting. Know what your marketing is actually doing.">
+<link rel="icon" href="data:,"><title>Growth &amp; Analytics — Vaibhav Pradhan Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3FF;--ink:#17142B;--muted:#55506F;--violet:#5B3DF5;--violet2:#4326D4;--yellow:#FFD23F;--line:#17142B;--soft:#ECE7FF;--shadow:8px 8px 0 var(--ink);--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;letter-spacing:-.015em;color:var(--ink);background:radial-gradient(circle,#d9d0ff 1.2px,transparent 1.3px) 0 0/28px 28px,var(--bg);line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%;display:block}p{margin:0}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+h1,h2,h3,.brand,.btn{font-family:"Archivo",sans-serif;line-height:1.02;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);font-weight:750}
+h2{font-size:clamp(36px,4.4vw,58px);font-weight:750}
+h3{font-size:clamp(22px,2.3vw,28px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:52ch}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-family:"Space Grotesk",monospace;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.dot{width:9px;height:9px;border-radius:50%;background:#087653;box-shadow:0 0 0 5px rgba(8,118,83,.16)}
+.crumb{font-family:"Space Grotesk",monospace;font-weight:700;color:var(--violet2);text-transform:uppercase;letter-spacing:.08em;font-size:13px;padding:8px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--line);border-radius:999px;padding:14px 24px;font-weight:700;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s;background:#fff;cursor:pointer;text-align:center;min-height:50px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn.primary{background:var(--violet);color:#fff}.btn.yellow{background:var(--yellow)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.head{margin-bottom:48px}.head h2{margin-top:20px}.head p{margin-top:16px;color:var(--muted);font-size:18px;max-width:48ch}
+.tag{display:inline-block;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;margin:3px;font-size:13px;font-weight:700}
+.tick{color:#087653;font-weight:900}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(246,243,255,.92);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:750;font-size:19px}.brand span{color:var(--violet)}
+.links{display:flex;align-items:center;gap:26px;font-weight:550}
+.links>a,.dropdown>a{position:relative;padding:6px 0}
+.links>a:after,.dropdown>a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:var(--yellow);transition:.25s}
+.links>a:hover:after,.dropdown>a:hover:after,.dropdown>a.active:after{right:0}
+.dropdown{position:relative}
+.dropmenu{position:absolute;top:38px;left:-18px;width:290px;background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:10px;display:none}
+.dropdown:hover .dropmenu,.dropdown:focus-within .dropmenu{display:block}
+.dropmenu a{display:block;padding:12px 14px;border-radius:13px}.dropmenu a:hover{background:var(--soft)}.dropmenu a.current{background:#FFF3D6}
+.dropmenu small{display:block;color:var(--muted)}
+.links .btn{padding:11px 19px}
+.burger{display:none;border:2px solid var(--line);background:var(--yellow);border-radius:14px;padding:9px 13px;font-weight:900;cursor:pointer;min-height:44px}
+/* hero */
+.page-hero{padding:56px 0 84px;position:relative;overflow:hidden}
+.page-hero:before{content:"DOOR 04";position:absolute;right:-16px;top:10px;font-family:"Archivo";font-size:clamp(80px,13vw,190px);font-weight:900;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px rgba(91,61,245,.13);pointer-events:none;line-height:1}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;margin-top:36px;position:relative;z-index:1}
+.hero-grid h1{margin-bottom:24px}
+.role{display:inline-block;background:var(--ink);color:var(--yellow);padding:2px 16px 8px;border-radius:16px;transform:rotate(-1.5deg)}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;list-style:none;padding:0}
+.status li{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+/* dashboard visual */
+.frame{background:#fff;border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--ink)}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:2px solid var(--line)}
+.frame-bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}
+.frame-bar i:first-child{background:#FF8A80}.frame-bar i:nth-child(2){background:var(--yellow)}.frame-bar i:nth-child(3){background:#7EE2A8}
+.frame-url{margin-left:6px;font-family:"Space Grotesk";font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px}
+.frame-bar .tag{margin-left:auto;background:#FFF3D6}
+.dash{transform:rotate(-1deg)}
+.dash-body{padding:26px;display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{border:2px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center}
+.kpi b{font-family:"Archivo";font-size:34px;display:block;line-height:1}
+.kpi span{font-family:"Space Grotesk";font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi:nth-child(1){background:#E9F8EF}.kpi:nth-child(1) b{color:#087653}
+.kpi:nth-child(2){background:#FFF3D6}.kpi:nth-child(2) b{color:#C2410C}
+.kpi:nth-child(3){background:#ECE7FF}.kpi:nth-child(3) b{color:var(--violet2)}
+.bars{display:flex;align-items:flex-end;gap:12px;height:150px;border:2px solid var(--line);border-radius:18px;padding:20px 20px 0;background:linear-gradient(#f3efff 1px,transparent 1px) 0 0/100% 36px,#fff;overflow:hidden}
+.bars i{flex:1;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.bars i:nth-child(1){height:38%;background:#DCD2FF}.bars i:nth-child(2){height:55%;background:#B7A6FF}
+.bars i:nth-child(3){height:46%;background:#FFD6E8}.bars i:nth-child(4){height:72%;background:var(--yellow)}
+.bars i:nth-child(5){height:64%;background:#7EE2A8}.bars i:nth-child(6){height:92%;background:var(--violet)}
+.funnel-mini{display:grid;gap:9px}
+.funnel-mini div{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:11px 16px;font-weight:700}
+.funnel-mini span{font-family:"Space Grotesk";font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--violet2)}
+.funnel-mini div:nth-child(1){background:#ECE7FF}
+.funnel-mini div:nth-child(2){background:#FFF3D6;margin-right:10%}
+.funnel-mini div:nth-child(3){background:#C9F2DF;margin-right:20%}
+.caption{margin-top:22px;font-size:15px;color:var(--muted);font-weight:600}
+/* segments */
+.segments{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.segment{border:3px solid var(--line);border-radius:var(--radius);box-shadow:7px 7px 0 var(--ink);padding:30px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.segment:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.segment:nth-child(1){background:#FFD6E8}.segment:nth-child(2){background:#ECE7FF}.segment:nth-child(3){background:#FFF3D6}
+.segment:nth-child(4){background:#FFE585}.segment:nth-child(5){background:#C9F2DF}.segment:nth-child(6){background:#fff}
+.segment .ico{width:58px;height:58px;border:2.5px solid var(--line);border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
+.segment .ico svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.segment h3{margin:22px 0 10px}
+.segment p{color:#38324F;font-weight:550;font-size:16.5px}
+.segment .btn{margin-top:auto;width:100%;padding:15px 16px}
+.segment .spacer{height:26px}
+.segment-mail{align-self:center;margin-top:10px;font-weight:700;font-size:14.5px;color:var(--violet2);padding:8px 4px}
+.segment-mail:hover{text-decoration:underline;text-underline-offset:4px}
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ba{border:3px solid var(--line);border-radius:28px;padding:36px;box-shadow:8px 8px 0 var(--ink)}
+.ba.before{background:#fff}.ba.after{background:var(--yellow)}
+.ba .big{font-family:"Archivo";font-size:52px;font-weight:900;line-height:1;margin-bottom:20px}
+.ba.before .big{color:#C2410C}.ba.after .big{color:#087653}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-weight:650;font-size:17px}
+.ba li{display:flex;gap:11px}.ba .mark{flex:none;font-weight:900}
+.ba.before .mark{color:#C2410C}.ba.after .mark{color:#087653}
+/* funnel + checks */
+.check-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.funnel{transform:rotate(-1deg)}
+.funnel-body{padding:26px;display:grid;gap:13px}
+.fstep{display:flex;align-items:center;gap:14px;border:2.5px solid var(--line);border-radius:18px;padding:18px 20px;font-weight:700;font-size:18px}
+.fstep b{font-family:"Archivo"}
+.fstep span{margin-left:auto;font-family:"Space Grotesk";font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet2);text-align:right}
+.fstep.s1{background:#ECE7FF}.fstep.s2{background:#FFF3D6;margin-right:7%}
+.fstep.s3{background:#FFD6E8;margin-right:14%}.fstep.s4{background:#C9F2DF;margin-right:21%}
+.fstep.s5{background:var(--yellow);margin-right:28%}
+.check-pills{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.check-pills div{background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:18px;font-weight:700}
+.check-pills span{display:block;color:var(--muted);font-weight:550;font-size:14.5px;margin-top:4px}
+/* pdf */
+.pdf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pdf{background:#fff;border:2.5px solid var(--line);border-radius:26px;padding:16px;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;transition:transform .3s}
+.pdf:hover{transform:translateY(-7px)}
+.pdf-thumb{position:relative;display:block;border:2px solid var(--ink);border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#fff}
+.pdf-thumb img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.pdf:hover .pdf-thumb img{transform:scale(1.05)}
+.pdf-thumb span{position:absolute;right:12px;bottom:12px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.pdf h3{font-size:23px;margin:22px 8px 8px}
+.pdf p{color:var(--muted);padding:0 8px 8px}
+/* plan */
+.plan-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.plan-card{border:3px solid var(--line);border-radius:var(--radius);box-shadow:8px 8px 0 var(--ink);padding:36px}
+.plan-card.included{background:var(--yellow)}.plan-card.optional{background:#fff}
+.plan-card h3{margin-bottom:24px}
+.plan-card ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;font-weight:650;font-size:17px}
+.plan-card li{display:flex;gap:11px}
+.plan-note{margin-top:26px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:#fff;border:2.5px solid var(--line);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:28px 32px}
+.plan-note p{font-weight:650;font-size:18px;max-width:52ch}.plan-note span{color:var(--violet2)}
+.scope{margin-top:28px}
+/* process */
+.process{background:var(--ink);color:#fff;border-block:3px solid var(--line)}
+.process .lead{color:#D9D4F5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.step{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:24px;padding:28px;box-shadow:5px 5px 0 var(--violet)}
+.step b{font-family:"Archivo";font-size:44px;color:var(--violet);display:block;line-height:1}
+.step h3{font-size:21px;margin:20px 0 8px}.step p{color:var(--muted)}
+/* faq */
+.grid2{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 26px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+.faq details:first-child{margin-top:0}
+.faq summary{cursor:pointer;font-family:"Archivo";font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;color:var(--violet);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);padding-bottom:22px}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding-bottom:10px}
+.door{min-height:340px;border:3px solid var(--line);border-radius:999px 999px 30px 30px;padding:34px 52px 28px 28px;position:relative;overflow:hidden;box-shadow:10px 12px 0 var(--ink);display:flex;flex-direction:column;transform:perspective(1200px) rotateY(-7deg);transform-origin:left center;transition:transform .5s}
+.door:before{content:"";position:absolute;inset:18px;border:2px solid rgba(23,20,43,.22);border-radius:999px 999px 24px 24px;pointer-events:none}
+.door>*{position:relative;z-index:1}
+.door:nth-child(1){background:#DCD2FF}.door:nth-child(2){background:#FFE585}
+.door:nth-child(3){background:#FFD6E8}.door:nth-child(4){background:#C9F2DF}
+a.door:hover{transform:perspective(1200px) rotateY(-22deg) translateY(-10px)}
+.door.current{transform:none}
+.door .num{align-self:center;font-family:"Space Grotesk";font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.75);border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px}
+.door h3{text-align:center;margin-top:48px;font-size:26px}
+.door p{text-align:center;color:#38324F;font-size:14.5px;margin-top:12px}
+.door .enter{margin-top:auto;padding-top:24px;align-self:center;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;font-family:"Archivo"}
+.door.current .enter{background:var(--violet)}
+.door-handle{position:absolute!important;right:20px;top:58%;width:38px;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink);z-index:3!important}
+.door-handle:before{content:"";position:absolute;left:-10px;top:-7px;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow)}
+/* final/footer */
+.final{background:var(--violet);color:#fff;border-top:3px solid var(--line)}
+.final h2{font-size:clamp(44px,6vw,78px);max-width:15ch}
+.final .y{color:var(--yellow)}
+.final p{color:#E4DEFF;font-size:19px;margin-top:22px}
+.final .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+footer{background:var(--ink);color:#fff;padding:60px 0 38px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,.7fr);gap:38px}
+.footer-grid a{display:block;color:#D9D4F5;margin:8px 0;padding:6px 0}
+.footer-grid a:hover{color:var(--yellow)}
+.small{color:#BDB6DE;font-size:14px;margin-top:10px}
+.sticky-bar{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.door,a.door:hover{transform:none!important}}
+@media(max-width:980px){
+ .links{display:none;position:absolute;top:76px;left:20px;right:20px;background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;flex-direction:column;align-items:flex-start;gap:14px}
+ .links.open{display:flex}.dropmenu{position:static;display:block;box-shadow:none;border:0;padding:4px 0 4px 16px;width:auto}
+ .burger{display:block}
+ .hero-grid,.grid2,.check-grid{grid-template-columns:1fr;gap:44px}
+ .doors,.segments,.pdf-grid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 28px)}.nav{height:68px}.links{top:68px;left:14px;right:14px}.brand{font-size:16px}
+ h1{font-size:41px}h2{font-size:35px}
+ section{padding:64px 0}.page-hero{padding:34px 0 60px}
+ .hero-grid{gap:36px;margin-top:26px}
+ .actions{gap:12px;margin-top:28px}.actions .btn{flex:1 1 42%;padding:13px 14px;font-size:15px}
+ .status{margin-top:24px}.status li{font-size:13px;padding:7px 12px}
+ .dash,.funnel{transform:none}.dash-body{padding:18px;gap:14px}
+ .bars{height:118px;padding:16px 16px 0;gap:9px}.kpi b{font-size:28px}
+ .segments,.pdf-grid,.ba-grid,.plan-grid,.steps,.doors{grid-template-columns:1fr}
+ .segment,.ba,.plan-card{padding:26px}
+ .check-pills{grid-template-columns:1fr 1fr;gap:11px}.check-pills div{padding:15px}
+ .fstep{font-size:16px;padding:15px 16px}
+ .door{min-height:320px;transform:none}
+ .footer-grid{grid-template-columns:1fr}footer{padding-bottom:122px}
+ .sticky-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(246,243,255,.96);backdrop-filter:blur(10px);border-top:2px solid var(--line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .sticky-bar .btn{min-height:52px;padding:12px 16px;font-size:15px;box-shadow:4px 4px 0 var(--ink)}
+ .sticky-bar .btn.primary{flex:1}
+}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="brand" href="../index.html#home">Vaibhav <span>Pradhan Sharma</span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+<nav class="links" id="links">
+<a href="../index.html#home">Home</a>
+<div class="dropdown"><a href="../paid-advertising/index.html" class="active">Services ▾</a><div class="dropmenu">
+<a href="../paid-advertising/index.html">Paid Advertising<small>Meta Ads · Google Ads</small></a>
+<a href="../landing-product-pages/index.html">Landing &amp; Product Pages<small>Portfolio · Landing · Shopify PDP</small></a>
+<a href="../cro-creative/index.html">CRO &amp; Creative<small>Audits · Copy · Creative testing</small></a>
+<a href="index.html" class="current" aria-current="page">Growth &amp; Analytics<small>Strategy · Tracking · Reporting</small></a>
+</div></div>
+<a href="../work/index.html">Work</a>
+<a href="../index.html#skills-tools">Skills &amp; Tools</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#contact">Contact</a>
+<a class="btn yellow" href="../index.html#contact">Discuss a project →</a>
+</nav></div></header>
+<main id="growth-analytics">
+
+<section class="page-hero"><div class="wrap">
+<div class="hero-top"><a class="crumb" href="../index.html#home">← Back to the doors</a><span class="eyebrow"><i class="dot"></i> Door 04 · Growth &amp; Analytics</span></div>
+<div class="hero-grid"><div>
+<h1>Know what your marketing <span class="role">is actually doing.</span></h1>
+<p class="lead">Tracking, funnel clarity and simple reporting — so decisions come from signals, not guesses.</p>
+<div class="actions"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">Send my website →</a><a class="btn" href="../work/index.html">See proof ↓</a></div>
+<ul class="status"><li><span class="tick">✓</span> GA4 &amp; events</li><li><span class="tick">✓</span> No fake numbers</li><li><span class="tick">✓</span> Simple reporting</li></ul>
+</div><div>
+<div class="frame dash" aria-label="Illustrative tracking dashboard: visits counted, enquiry clicks often untracked, pixel events to check">
+<div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">Tracking check</span><span class="tag">How I look at it</span></div>
+<div class="dash-body">
+<div class="kpis">
+<div class="kpi"><b>✓</b><span>Visits<br>counted</span></div>
+<div class="kpi"><b>?</b><span>Enquiry clicks<br>often missed</span></div>
+<div class="kpi"><b>?</b><span>Pixel events<br>to verify</span></div>
+</div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="funnel-mini">
+<div>Visits <span>GA4</span></div>
+<div>Enquiry click <span>WhatsApp · Form</span></div>
+<div>Order <span>Pixel · Report</span></div>
+</div>
+</div></div>
+<p class="caption">Most sites count visits and miss the click that pays. This door fixes that.</p>
+</div></div></div></section>
+
+<section id="testimonials" style="padding-top:10px"><div class="wrap">
+<div class="head reveal"><div><span class="eyebrow">Client testimonials</span><h2 style="margin-top:18px">Real reviews,<br>coming soon.</h2></div></div>
+<div class="reveal" style="background:#fff;border:3px dashed var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;max-width:760px"><p style="margin:0;font-size:18px;font-weight:600;color:var(--muted)">First client reviews for this door will appear here — real words only, nothing invented. Want to be the first name on this wall?</p><div class="actions" style="margin-top:22px"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics.%20Here%27s%20my%20link%3A" target="_blank" rel="noopener">Start the conversation →</a></div></div>
+</div></section>
+
+<section id="recent-work" style="padding-top:10px"><div class="wrap">
+<div class="head reveal"><div><span class="eyebrow">Recent work</span><h2 style="margin-top:18px">Recent work,<br>coming soon.</h2></div></div>
+<div class="reveal" style="background:#fff;border:3px dashed var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;max-width:760px"><p style="margin:0;font-size:18px;font-weight:600;color:var(--muted)">Client work for this door will be shown here as it ships. Until then, my thinking and case studies live on the Work page — labelled honestly as real, spec or case study.</p><div class="actions" style="margin-top:22px"><a class="btn primary" href="../work/index.html">See the Work page →</a></div></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="head"><span class="eyebrow">Before / after</span><h2>From guessing<br>to knowing.</h2></div>
+<div class="ba-grid">
+<div class="ba before"><div class="big">?</div><ul>
+<li><span class="mark">✕</span> “Sales came from Instagram, probably”</li>
+<li><span class="mark">✕</span> Enquiries arrive, source unknown</li>
+<li><span class="mark">✕</span> Pixel installed once, never checked</li></ul></div>
+<div class="ba after"><div class="big">✓</div><ul>
+<li><span class="mark">✓</span> Clicks, enquiries &amp; orders tracked</li>
+<li><span class="mark">✓</span> Every link tagged cleanly</li>
+<li><span class="mark">✓</span> One report, read in two minutes</li></ul></div>
+</div>
+<div class="actions"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">Check my tracking →</a><a class="btn" href="mailto:hello@vaibhav.scalynmedia.in?subject=Growth%20%26%20Analytics%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%0A%0AMy%20website%20link%3A%0AWhat%20I%20sell/offer%3A%0A">Email instead</a></div>
+</div></section>
+
+<section id="looking-for" style="padding-top:10px"><div class="wrap">
+<div class="head"><span class="eyebrow">Start here</span><h2>What are you<br>looking for?</h2><p>Pick your problem. Send the link — first chat is about your setup.</p></div>
+<div class="segments">
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>GA4 + event tracking</h3><p>See which pages and buttons actually get used.</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20GA4%20%2B%20basic%20event%20tracking%20set%20up%20for%20my%20website.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=GA4%20%2B%20event%20tracking%20setup&body=Hi%20Vaibhav%2C%0A%0AI%20want%20GA4%20%2B%20basic%20event%20tracking%20set%20up%20for%20my%20website.%20Here%27s%20my%20website%20link%0A%0AMy%20website%20link%3A%0A">or email instead</a></article>
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Meta Pixel / CAPI check</h3><p>Is your pixel firing right — or double-counting?</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20my%20Meta%20Pixel%20/%20CAPI%20checked.%20Here%27s%20my%20website%20/%20store%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Meta%20Pixel%20/%20CAPI%20check&body=Hi%20Vaibhav%2C%0A%0AI%20want%20my%20Meta%20Pixel%20/%20CAPI%20checked.%20Here%27s%20my%20website%20/%20store%20link%0A%0AMy%20website%20/%20store%20link%3A%0A">or email instead</a></article>
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.2 4A8.96 8.96 0 0 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1.5c-.5 1.5-2 2.5-3.5 2.5-4.5 0-8.5-4-8.5-8.5C6 7.5 7 6 8.5 5.5L10 8.5z" transform="scale(.85) translate(2 2)"/></svg></div><h3>WhatsApp click tracking</h3><p>Know which page or post sent each enquiry.</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20WhatsApp%20/%20enquiry%20click%20tracking%20on%20my%20page.%20Here%27s%20my%20page%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=WhatsApp%20/%20enquiry%20click%20tracking&body=Hi%20Vaibhav%2C%0A%0AI%20want%20WhatsApp%20/%20enquiry%20click%20tracking%20on%20my%20page.%20Here%27s%20my%20page%20link%0A%0AMy%20page%20link%3A%0A">or email instead</a></article>
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><h3>Funnel + dashboard</h3><p>Visits → enquiries → orders, in one view.</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20a%20clear%20funnel%20%2B%20dashboard%20view%20of%20my%20marketing.%20Here%27s%20my%20website%20/%20store%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Funnel%20%2B%20dashboard%20view&body=Hi%20Vaibhav%2C%0A%0AI%20want%20a%20clear%20funnel%20%2B%20dashboard%20view%20of%20my%20marketing.%20Here%27s%20my%20website%20/%20store%20link%0A%0AMy%20website%20/%20store%20link%3A%0A">or email instead</a></article>
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 10v11M16 4v4"/></svg></div><h3>Reporting sheet</h3><p>Spend, enquiries, orders — one clean sheet.</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20a%20simple%20weekly%20/%20monthly%20marketing%20report.%20Here%27s%20my%20website%20/%20profile%20link%3A" target="_blank" rel="noopener">We can help you with this →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Weekly%20/%20monthly%20reporting%20sheet&body=Hi%20Vaibhav%2C%0A%0AI%20want%20a%20simple%20weekly%20/%20monthly%20marketing%20report.%20Here%27s%20my%20website%20/%20profile%20link%0A%0AMy%20website%20/%20profile%20link%3A%0A">or email instead</a></article>
+<article class="segment"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg></div><h3>UTM / attribution cleanup</h3><p>Every link tagged the same clean way.</p><div class="spacer"></div><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20my%20attribution%20/%20UTM%20tracking%20cleaned%20up.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">We can help you with that →</a><a class="segment-mail" href="mailto:hello@vaibhav.scalynmedia.in?subject=Attribution%20/%20UTM%20cleanup&body=Hi%20Vaibhav%2C%0A%0AI%20want%20my%20attribution%20/%20UTM%20tracking%20cleaned%20up.%20Here%27s%20my%20website%20link%0A%0AMy%20website%20link%3A%0A">or email instead</a></article>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="check-grid">
+<div class="frame funnel" aria-label="Funnel diagram: traffic, page view, click or enquiry, checkout or order, report">
+<div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">Funnel view</span><span class="tag">Framework</span></div>
+<div class="funnel-body">
+<div class="fstep s1"><b>Traffic</b><span>Ads · Search · Social</span></div>
+<div class="fstep s2"><b>Page view</b><span>GA4</span></div>
+<div class="fstep s3"><b>Click / enquiry</b><span>WhatsApp · Form</span></div>
+<div class="fstep s4"><b>Checkout / order</b><span>Pixel</span></div>
+<div class="fstep s5"><b>Report</b><span>Next action</span></div>
+</div></div>
+<div><span class="eyebrow">What I check</span><h2 style="margin-top:20px">Every step,<br>counted properly.</h2>
+<div class="check-pills">
+<div>GA4 basics<span>Pages &amp; events recording</span></div>
+<div>Enquiry clicks<span>WhatsApp · call · form</span></div>
+<div>Pixel / CAPI<span>Firing once, right action</span></div>
+<div>UTMs<span>One naming system</span></div>
+<div>Funnel view<span>Drop-offs visible</span></div>
+<div>Unit economics<span>AOV · CAC · margin</span></div>
+</div>
+<div class="actions"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20my%20tracking%20checked.%20Here%20is%20my%20website%20link%3A" target="_blank" rel="noopener">Run the check on mine →</a></div>
+</div></div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="head"><span class="eyebrow">The plan</span><h2>Clear scope.<br>Honest help.</h2><p>Setup, checks and reporting — not advanced data engineering. I'll say so if you need that.</p>
+<div class="scope"><span class="tag">Growth strategy</span><span class="tag">GA4 &amp; tracking</span><span class="tag">UTM tracking</span><span class="tag">Reporting</span><span class="tag">Unit economics</span></div></div>
+<div class="plan-grid">
+<div class="plan-card included"><h3>Included</h3><ul>
+<li><span class="tick">✓</span> Tracking check: site, pixel, links</li>
+<li><span class="tick">✓</span> Setup / fixes for the fundamentals</li>
+<li><span class="tick">✓</span> Funnel view + simple report</li>
+<li><span class="tick">✓</span> Next actions, ranked</li></ul></div>
+<div class="plan-card optional"><h3>Add-ons</h3><ul>
+<li><span>+</span> Weekly / monthly reporting</li>
+<li><span>+</span> Dashboard (Sheets / Looker basics)</li>
+<li><span>+</span> Growth strategy session</li>
+<li><span>+</span> Follow-up check after campaigns</li></ul></div>
+</div>
+<div class="plan-note"><p>No locked price here. <span>Price after our first conversation</span>, based on scope — approved by you first.</p>
+<a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">Start the conversation →</a></div>
+</div></section>
+
+<section class="process"><div class="wrap">
+<span class="eyebrow">How it works</span><h2 style="margin-top:20px">Check it. Fix it.<br>Read it simply.</h2>
+<div class="steps">
+<div class="step"><b>01</b><h3>Share your link</h3><p>View-only GA4 / ads access if you have it.</p></div>
+<div class="step"><b>02</b><h3>Tracking check</h3><p>What's counted, missing, double-counted.</p></div>
+<div class="step"><b>03</b><h3>Setup / fixes</h3><p>Events, pixel, UTMs — tested for real.</p></div>
+<div class="step"><b>04</b><h3>Report</h3><p>Spend, enquiries, orders, next moves.</p></div>
+</div></div></section>
+
+<section><div class="wrap grid2">
+<div><span class="eyebrow">FAQ</span><h2 style="margin-top:20px">Before<br>we start.</h2>
+<div class="actions"><a class="btn" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20have%20a%20question%20about%20growth%20%26%20analytics%20/%20tracking%20help%3A" target="_blank" rel="noopener">Ask on WhatsApp →</a></div></div>
+<div class="faq">
+<details><summary>What access do you need?</summary><p>Your website link first. View-only GA4 / ad access helps — removable anytime. Never your passwords.</p></details>
+<details><summary>Can you guarantee attribution or sales?</summary><p>No — beware anyone who does. Browsers and privacy settings mean nothing counts 100%. I make the signals clean enough to decide with.</p></details>
+<details><summary>I don't run ads yet. Still for me?</summary><p>Yes. Tracking enquiry clicks and tagging links shows what's working — easier before ad spend starts.</p></details>
+<details><summary>What about privacy?</summary><p>Clear privacy policy, consent where required, no personal data you don't need. Legal specifics need a qualified professional.</p></details>
+<details><summary>What does it cost?</summary><p>Depends on scope. Exact price after our first conversation, before you commit.</p></details>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="head"><span class="eyebrow">The doors</span><h2>Four doors.<br>One operator.</h2></div>
+<div class="doors">
+<a class="door" href="../paid-advertising/index.html"><span class="num">Door 01</span><h3>Paid Advertising</h3><p>Meta Ads · Google Ads</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+<a class="door" href="../landing-product-pages/index.html"><span class="num">Door 02</span><h3>Landing &amp; Product Pages</h3><p>Portfolio · Landing · Shopify PDP</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+<a class="door" href="../cro-creative/index.html"><span class="num">Door 03</span><h3>CRO &amp; Creative</h3><p>Audits · Copy · Testing</p><span class="door-handle" aria-hidden="true"></span><span class="enter">View my work →</span></a>
+<div class="door current" aria-current="page"><span class="num">Door 04</span><h3>Growth &amp; Analytics</h3><p>Strategy · Tracking · Reporting</p><span class="door-handle" aria-hidden="true"></span><span class="enter">You're here</span></div>
+</div></div></section>
+
+<section class="final"><div class="wrap">
+<h2>Send the link. See <span class="y">what's being counted.</span></h2>
+<p>One link on WhatsApp is enough to start.</p>
+<div class="actions"><a class="btn yellow" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">Send my website →</a><a class="btn ghost" href="mailto:hello@vaibhav.scalynmedia.in?subject=Growth%20%26%20Analytics%20help&body=Hi%20Vaibhav%2C%0A%0AI%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%0A%0AMy%20website%20link%3A%0AWhat%20I%20sell/offer%3A%0A">hello@vaibhav.scalynmedia.in</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid">
+<div><div class="brand">Vaibhav <span style="color:var(--yellow)">Pradhan Sharma</span></div><p class="small">● Available for work · Remote-first · Delhi, India</p></div>
+<div><b>Doors</b><a href="../paid-advertising/index.html">Paid Advertising</a><a href="../landing-product-pages/index.html">Landing &amp; Product Pages</a><a href="../cro-creative/index.html">CRO &amp; Creative</a><a href="index.html">Growth &amp; Analytics</a></div>
+<div><b>Navigate</b><a href="../index.html#home">Home</a><a href="../work/index.html">Work</a><a href="../index.html#skills-tools">Skills &amp; Tools</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+<div><b>Contact</b><a href="mailto:hello@vaibhav.scalynmedia.in">hello@vaibhav.scalynmedia.in</a><a target="_blank" rel="noopener" href="https://wa.me/919582692687">WhatsApp</a><a href="../index.html#contact">Project qualifier</a></div>
+</div><p class="small" style="margin-top:38px">© 2026 Vaibhav Pradhan Sharma</p></div></footer>
+<div class="sticky-bar"><a class="btn primary" href="https://wa.me/919582692687?text=Hi%20Vaibhav%2C%20I%20want%20help%20with%20growth%20%26%20analytics%20/%20tracking.%20Here%27s%20my%20website%20link%3A" target="_blank" rel="noopener">Send my website</a><a class="btn" href="../work/index.html">See proof</a></div>
+<script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(!location.hash||location.hash==='#growth-analytics')window.scrollTo(0,0);
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+burger.addEventListener('click',function(){var o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
+links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+</script>
+<style id="step3-polish">
+/* Step 3 final polish — Hallmark/Unslop QA principles: tap targets, focus,
+   subtle reveal/hover, no redesign, fonts/theme/copy unchanged. */
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+footer .footer-grid a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
+a.crumb,a.segment-mail{display:inline-flex;align-items:center;min-height:44px}
+#vpTickerPlay,#vpTickerJump{min-height:44px;padding-inline:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--violet,#5B3DF5);outline-offset:3px;border-radius:8px}
+@media(hover:hover){
+ .btn{transition:transform .18s ease,box-shadow .18s ease}
+ .btn:hover{transform:translate(-1px,-1px)}
+ footer .footer-grid a:hover,a.segment-mail:hover,a.crumb:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.s3-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.s3-reveal.s3-in{opacity:1;transform:none}
+@media(max-width:640px){
+ body{overflow-x:hidden}
+ .sticky-bar,.pdp-sticky{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .s3-reveal{opacity:1;transform:none;transition:none}
+ .btn{transition:none}
+}
+</style>
+<script id="step3-polish-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function init(root){
+  // Subtle reveal only where a page has no reveal system of its own
+  // (Growth + Work); other pages keep their approved reveal untouched.
+  if(!document.querySelector('.reveal') && !reduced && 'IntersectionObserver' in window){
+    var els=(root||document).querySelectorAll('section .card,section .segment,section .plan-card,section .faq details,.final .actions');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s3-in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){if(!el.classList.contains('s3-reveal')){el.classList.add('s3-reveal');io.observe(el)}});
+    setTimeout(function(){document.querySelectorAll('.s3-reveal:not(.s3-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('s3-in')})},2500);
+  }
+  // CRO proof videos: autoplay muted loop inline, only Sound On/Off shown.
+  document.querySelectorAll('video').forEach(function(v){
+    if(v.dataset&&v.dataset.playControlled)return;
+    v.muted=true;v.loop=true;v.autoplay=true;v.controls=false;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init(document)});
+ else init(document);
+ // Single-file door swaps: re-run for swapped-in pages.
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){init(document);break}}})
+   .observe(document.body,{childList:true,subtree:false});
+})();
+</script>
+</body></html>
